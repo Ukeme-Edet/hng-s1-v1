@@ -90,3 +90,48 @@ USER_STACK=Your Stack
 - `USER_EMAIL`: Your email address.
 - `USER_NAME`: Your full name.
 - `USER_STACK`: Your technology stack.
+
+## Deploying to Heroku
+
+This project can be deployed to Heroku. The repository already includes a `Procfile` and uses `gunicorn` as the production server.
+
+Basic steps to deploy:
+
+1. Install the Heroku CLI: https://devcenter.heroku.com/articles/heroku-cli
+
+2. Log in and create an app:
+
+```bash
+heroku login
+heroku create your-app-name
+```
+
+3. Add and commit changes (if you haven't already):
+
+```bash
+git add .
+git commit -m "Prepare app for Heroku"
+git push origin master
+```
+
+4. Push to Heroku (this will install dependencies from `requirements.txt` and use the `Procfile`):
+
+```bash
+git push heroku master
+```
+
+5. Set environment variables on Heroku:
+
+```bash
+heroku config:set USER_EMAIL=you@example.com USER_NAME="Your Name" USER_STACK="Python/FastAPI" ALLOWED_ORIGINS="http://localhost,http://127.0.0.1"
+```
+
+6. Open the app:
+
+```bash
+heroku open
+```
+
+Notes:
+- Heroku requires a production web server — we use `gunicorn` with an `uvicorn` worker (configured in the `Procfile`).
+- If you use a different branch than `master`, replace the push commands accordingly.
